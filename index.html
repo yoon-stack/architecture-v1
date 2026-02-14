@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SE Requirement Management Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <svg class="logo-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="1" y="1" width="8" height="8" rx="1.5" fill="#4B8BF5"/>
+                <rect x="11" y="1" width="8" height="8" rx="1.5" fill="#4B8BF5" opacity="0.6"/>
+                <rect x="1" y="11" width="8" height="8" rx="1.5" fill="#4B8BF5" opacity="0.6"/>
+                <rect x="11" y="11" width="8" height="8" rx="1.5" fill="#4B8BF5" opacity="0.3"/>
+            </svg>
+            <span class="app-title">SERM Tool</span>
+            <span class="app-version">v1.0</span>
+        </div>
+        <div class="top-bar-right">
+            <span class="project-label">Project:</span>
+            <span class="project-name">Launch Vehicle Program</span>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-dropdown" id="sidebarDropdown">
+                    <button class="dropdown-trigger" id="dropdownTrigger">
+                        <svg class="dropdown-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                            <rect x="1.5" y="1.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/>
+                            <path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                        </svg>
+                        <span class="dropdown-label" id="dropdownLabel">Systems</span>
+                        <svg class="dropdown-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none">
+                            <path d="M2.5 3.75L5 6.25L7.5 3.75" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <button class="dropdown-item active" data-value="systems">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                <rect x="1.5" y="1.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/>
+                                <path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                            </svg>
+                            Systems
+                            <svg class="dropdown-check" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <button class="dropdown-item" data-value="requirements">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                <rect x="2" y="1.5" width="10" height="11" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+                                <path d="M5 5h4M5 7.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                            </svg>
+                            Requirements
+                        </button>
+                        <button class="dropdown-item" data-value="interfaces">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                <circle cx="4" cy="7" r="2.5" stroke="currentColor" stroke-width="1.2"/>
+                                <circle cx="10" cy="7" r="2.5" stroke="currentColor" stroke-width="1.2"/>
+                                <path d="M6.5 7h1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                            </svg>
+                            Interfaces
+                        </button>
+                    </div>
+                </div>
+                <button class="btn-new">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    New
+                </button>
+            </div>
+
+            <div class="sidebar-search">
+                <svg class="search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M9.5 9.5L13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <input type="text" placeholder="Search systems..." class="search-input">
+            </div>
+
+            <nav class="tree-view" id="sidebarTree">
+                <!-- Tree is rendered by JavaScript -->
+            </nav>
+        </aside>
+
+        <!-- Main Panel -->
+        <main class="main-panel">
+            <div class="panel-header">
+                <h2 class="panel-title">Systems Overview</h2>
+                <div class="panel-actions">
+                    <button class="view-btn active" data-view="table" title="Table View">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <rect x="1" y="1" width="14" height="3" rx="0.5" fill="currentColor"/>
+                            <rect x="1" y="6" width="14" height="3" rx="0.5" fill="currentColor" opacity="0.6"/>
+                            <rect x="1" y="11" width="14" height="3" rx="0.5" fill="currentColor" opacity="0.4"/>
+                        </svg>
+                    </button>
+                    <button class="view-btn" data-view="architecture" title="Architecture View">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <rect x="5" y="1" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                            <rect x="1" y="11" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                            <rect x="9" y="11" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                            <path d="M8 5v2M8 7H4M8 7h4M4 7v4M12 7v4" stroke="currentColor" stroke-width="1.2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table View -->
+            <div class="view-container active" id="tableView">
+                <div class="table-container">
+                    <table class="systems-table" id="systemsTable">
+                        <thead>
+                            <tr>
+                                <th class="col-name">System Name</th>
+                                <th class="col-desc">Description</th>
+                                <th class="col-owner">Owner</th>
+                                <th class="col-stage">Stage</th>
+                                <th class="col-count">Req. Count</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Table rows are rendered by JavaScript -->
+                        </tbody>
+                    </table>
+                    <table class="interfaces-table" id="interfacesTable" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th class="iface-col-name">
+                                    <span>Name</span>
+                                    <span class="th-sort-icon">▼</span>
+                                    <span class="th-filter-icon">⋮</span>
+                                </th>
+                                <th class="iface-col-id">
+                                    <span>ID</span>
+                                    <span class="th-filter-icon">⋮</span>
+                                </th>
+                                <th class="iface-col-type">
+                                    <span>Interface Type</span>
+                                    <span class="th-filter-icon">⋮</span>
+                                </th>
+                                <th class="iface-col-source">
+                                    <span>Source System</span>
+                                    <span class="th-filter-icon">⋮</span>
+                                </th>
+                                <th class="iface-col-target">
+                                    <span>Target Systems</span>
+                                    <span class="th-filter-icon">⋮</span>
+                                </th>
+                                <th class="iface-col-req">
+                                    <span>Requirements</span>
+                                    <span class="th-filter-icon">⋮</span>
+                                </th>
+                                <th class="iface-col-date">
+                                    <span>Date created</span>
+                                    <span class="th-sort-icon">▼</span>
+                                    <span class="th-filter-icon">⋮</span>
+                                </th>
+                                <th class="iface-col-date">
+                                    <span>Date last upd.</span>
+                                    <span class="th-filter-icon">⋮</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="interfacesTableBody">
+                            <!-- Interface rows rendered by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Architecture View -->
+            <div class="view-container" id="architectureView">
+                <div class="arch-viewport" id="archViewport">
+                    <div class="arch-canvas" id="archCanvas">
+                        <!-- Architecture boxes rendered by JavaScript -->
+                    </div>
+                </div>
+                <div class="arch-minimap" id="archMinimap">
+                    <canvas id="minimapCanvas"></canvas>
+                    <div class="minimap-viewrect" id="minimapViewrect"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
